@@ -1,7 +1,8 @@
+import os
 """Fondo del asistente: degradado morado con halo, pensado para que el texto se lea."""
 from PIL import Image, ImageDraw, ImageFilter
 
-ROOT = r"C:\DEV\CatsMediaplayerWeb - Copy"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = ROOT + r"\dist-setup"
 
 W, H = 900, 620

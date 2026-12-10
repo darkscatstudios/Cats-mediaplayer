@@ -1,7 +1,8 @@
+import os
 """Arte de la portada propia del instalador: banner y botones dibujados."""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-ROOT = r"C:\DEV\CatsMediaplayerWeb - Copy"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = ROOT + r"\dist-setup"
 ICON = ROOT + r"\assets\icon.ico"
 
@@ -100,14 +101,13 @@ def boton_degradado(nombre, texto, ancho, alto):
 
 
 boton_degradado("btn-instalar", "Instalar ahora", 200, 44)
-boton("btn-salir", "Salir", 110, 44, BG, DIM, borde=(60, 42, 92))
 print("OK banner + botones")
 
 # ─── Variantes para el instalador claro (fondo blanco) ───
 def _claro():
     from PIL import Image, ImageDraw, ImageFont
-    OUT = r"C:\DEV\CatsMediaplayerWeb - Copy\dist-setup"
-    ROOT = r"C:\DEV\CatsMediaplayerWeb - Copy"
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    OUT = os.path.join(ROOT, "dist-setup")
     W, H = 200, 44
     im = Image.new("RGB", (W, H), (255, 255, 255))
     d = ImageDraw.Draw(im)

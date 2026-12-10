@@ -1,7 +1,8 @@
+import os
 """Genera la arte del instalador (BMP para Inno Setup) con la paleta de la app."""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-ROOT = r"C:\DEV\CatsMediaplayerWeb - Copy"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = ROOT + r"\dist-setup"
 ICON = ROOT + r"\assets\icon.ico"
 
