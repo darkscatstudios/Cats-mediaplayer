@@ -1,0 +1,41 @@
+# --- Builds y artefactos (se regeneran) ---
+build/
+build-check/
+build-*/
+dist/
+CatsMediaplayer_Portable/
+CatsMediaplayer_Portable_v*.zip
+dist-setup/payload/
+dist-setup/*.exe
+
+# --- vcpkg (se reinstala solo desde vcpkg.json) ---
+vcpkg_installed/
+
+# --- Duplicados del runtime de libmpv ---
+# La copia buena está en third_party/libmpv/bin/
+third_party/libmpv-2.dll
+third_party/libmpv.dll.a
+
+# --- Respaldos y temporales ---
+_backup-*/
+*.bak
+*.tmp
+*.log
+_shot.html
+_preview.html
+
+# --- Visual Studio ---
+.vs/
+*.suo
+*.user
+*.aps
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.idb
+
+# --- Sistema ---
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cats Mediaplayer — Reproductor multimedia para Windows</title>
+<meta name="description" content="Reproductor multimedia para Windows: música en alta calidad con WASAPI, vídeo con libmpv y radio online. Gratis y de código abierto.">
+<meta name="theme-color" content="#0a0612">
+<meta property="og:title" content="Cats Mediaplayer">
+<meta property="og:description" content="Música en alta calidad, vídeo con libmpv y radio online. Para Windows, en alpha.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/shot-vinilo.png">
+<link rel="icon" href="assets/icon.ico" sizes="any">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#">
+    <img src="assets/logo.svg" alt="" width="26" height="28">
+    <span>Cats Mediaplayer</span>
+  </a>
+  <nav>
+    <a href="#descargar">Descargar</a>
+    <a href="#caracteristicas">Características</a>
+    <a href="#capturas">Capturas</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="gh" href="https://github.com/" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-2.91-.88-2.91-2.79 0-.55.2-1 .52-1.35-.05-.13-.23-.64.05-1.34 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.28.7.1 1.21.05 1.34.32.35.52.8.52 1.35 0 1.92-1.14 2.59-2.92 2.79.29.25.55.74.55 1.5 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+  </a>
+</header>
+
+<main>
+
+  <section class="hero">
+    <img class="hero-logo" src="assets/logo.svg" alt="Cats Mediaplayer" width="76" height="80">
+    <h1>Cats Mediaplayer</h1>
+    <p class="tagline">Música, vídeo y radio en un solo sitio</p>
+    <p class="lead">
+      Reproductor para Windows con audio nativo de alta calidad, vídeo con
+      <strong>libmpv</strong> y radio online. Sin cuentas, sin anuncios, sin
+      suscripciones.
+    </p>
+
+    <div class="cta">
+      <a class="btn primary" href="#descargar">Descargar para Windows</a>
+      <a class="btn ghost" href="#caracteristicas">Ver características</a>
+    </div>
+
+    <p class="meta">Windows 10/11 · 64 bits · 37 MB · <span class="alpha">alpha 0.1.2</span></p>
+  </section>
+
+  <section id="descargar" class="release">
+    <div class="release-card">
+      <div>
+        <p class="release-label">Última versión</p>
+        <p class="release-version">0.1.2 <span>alpha</span></p>
+        <p class="release-date">10 de diciembre de 2026 · en desarrollo activo</p>
+      </div>
+      <div class="release-actions">
+        <a class="btn primary" href="https://github.com/">Descargar instalador</a>
+        <a class="btn ghost" href="https://github.com/">Código fuente</a>
+      </div>
+    </div>
+    <p class="release-note">
+      Instalación por usuario, sin permisos de administrador. Tus datos
+      (biblioteca, listas, ajustes) se conservan al actualizar.
+    </p>
+  </section>
+
+  <section class="shot-main">
+    <img src="assets/shot-vinilo.png" alt="Interfaz de vinilo reproduciendo un disco" loading="lazy">
+  </section>
+
+  <section id="caracteristicas" class="features">
+    <article class="card">
+      <div class="icon">🎵</div>
+      <h2>Audio nativo</h2>
+      <p>Salida por <strong>WASAPI</strong> en modo exclusivo, hasta 32 bits, con
+        ecualizador de 10 bandas en el propio motor y sin pasar por el mezclador
+        de Windows.</p>
+    </article>
+
+    <article class="card">
+      <div class="icon">🎬</div>
+      <h2>Vídeo con libmpv</h2>
+      <p>MKV, HEVC, AV1 y prácticamente cualquier contenedor. Subtítulos `.srt` y
+        `.ass`, selección de pistas y filtros CRT, VHS, plasma y LCD.</p>
+    </article>
+
+    <article class="card">
+      <div class="icon">📻</div>
+      <h2>Radio online</h2>
+      <p>Más de 45.000 emisoras por género y país, favoritas persistentes y el
+        título de la canción que suena, en directo.</p>
+    </article>
+
+    <article class="card">
+      <div class="icon">🎨</div>
+      <h2>Tres interfaces</h2>
+      <p>Simple para el día a día, Vinilo para escuchar con calma y Técnica con
+        metadatos, espectro y datos del archivo.</p>
+    </article>
+  </section>
+
+  <section id="capturas" class="gallery">
+    <h2 class="section-title">Así se ve</h2>
+    <div class="gallery-grid">
+      <figure>
+        <img src="assets/shot-simple.png" alt="Interfaz simple" loading="lazy">
+        <figcaption>Simple</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/shot-tecnica.png" alt="Interfaz técnica" loading="lazy">
+        <figcaption>Técnica</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/shot-radio.png" alt="Radio online" loading="lazy">
+        <figcaption>Radio online</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="req">
+    <h2 class="section-title">Requisitos</h2>
+    <ul>
+      <li>Windows 10 (1809 o superior) o Windows 11, 64 bits.</li>
+      <li>WebView2 Runtime — viene incluido en Windows 11; en Windows 10 puede
+        pedir instalarlo.</li>
+      <li>≈120 MB de espacio en disco.</li>
+      <li>Opcional: una carpeta de música y otra de vídeo. Nada más.</li>
+    </ul>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2 class="section-title">Preguntas frecuentes</h2>
+
+    <details>
+      <summary>¿Es gratis?</summary>
+      <p>Sí. No hay cuentas, ni anuncios, ni versión de pago.</p>
+    </details>
+
+    <details>
+      <summary>¿Por qué la versión es «alpha»?</summary>
+      <p>Porque el proyecto sigue en desarrollo. Funciona para uso diario, pero
+        puede cambiar y le quedan cosas por pulir. La numeración lo refleja:
+        0.1.2, no 1.0.</p>
+    </details>
+
+    <details>
+      <summary>¿Dónde guarda mis datos?</summary>
+      <p>Todo en tu equipo: la biblioteca y las listas en
+        <code>%LOCALAPPDATA%\CatsMediaplayerWeb</code>. Desinstalar no borra esa
+        carpeta, así que puedes reinstalar sin perder nada.</p>
+    </details>
+
+    <details>
+      <summary>¿Reproduce Spotify?</summary>
+      <p>No. Spotify no permite reproducir su catálogo en reproductores de
+        terceros. La radio online y tu música local sí están soportadas.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-brand">
+    <img src="assets/logo.svg" alt="" width="20" height="22">
+    <span>Cats Mediaplayer · Darks Cat Studios</span>
+  </div>
+  <div class="foot-links">
+    <a href="https://github.com/">GitHub</a>
+    <span>© 2026 Darks Cat Studios</span>
+  </div>
+</footer>
+
+</body>
+</html>

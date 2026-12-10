@@ -1,0 +1,24 @@
+# Normalización de saltos de línea
+* text=auto eol=lf
+
+# Scripts y ficheros de Visual Studio / Inno Setup en CRLF
+*.ps1     text eol=crlf
+*.bat     text eol=crlf
+*.cmd     text eol=crlf
+*.iss     text eol=crlf
+*.sln     text eol=crlf
+*.vcxproj text eol=crlf
+*.rc      text eol=crlf
+
+# Imágenes y binarios pequeños
+*.png  binary
+*.jpg  binary
+*.ico  binary
+*.bmp  binary
+
+# Binarios grandes → Git LFS (git lfs install antes del primer push)
+*.dll filter=lfs diff=lfs merge=lfs -text
+*.lib filter=lfs diff=lfs merge=lfs -text
+*.a   filter=lfs diff=lfs merge=lfs -text
+*.exe filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,11 @@
+{
+  "name": "cats-mediaplayer-web",
+  "version": "1.0.0",
+  "description": "Cats Mediaplayer - reproductor multimedia by Darks Cat Studios",
+  "dependencies": [
+    "taglib",
+    "wil",
+    "webview2",
+    "ffmpeg"
+  ]
+}
