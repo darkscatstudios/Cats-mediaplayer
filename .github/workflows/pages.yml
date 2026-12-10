@@ -26,11 +26,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # enablement activa GitHub Pages por API si aún no lo está,
-      # así el primer despliegue no depende de un clic en Settings.
+      # Requiere que Pages esté activado UNA vez en Settings → Pages con
+      # Source = GitHub Actions. El token del workflow no puede crearlo:
+      # crear el sitio exige permiso de administración y devuelve
+      # "Resource not accessible by integration".
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:
