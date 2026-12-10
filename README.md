@@ -58,7 +58,7 @@ Si clonas el repositorio, instala Git LFS antes de nada:
 
 ```powershell
 git lfs install
-git clone <repo>
+git clone https://github.com/darkscatstudios/cats-mediaplayer.git
 ```
 
 Si la DLL no aparece, `git lfs pull`. Sin LFS, `cmake` fallará con *«No se encuentra libmpv-2.dll»*.
@@ -115,7 +115,11 @@ La biblioteca y las listas viven en el `localStorage` del WebView; las favoritas
 
 ## Web
 
-La página del proyecto está en [`site/`](site/) y se publica con GitHub Pages mediante [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+La página del proyecto está en [`site/`](site/) y se publica con GitHub Pages:
+
+**<https://darkscatstudios.github.io/cats-mediaplayer/>**
+
+El despliegue lo hace [`.github/workflows/pages.yml`](.github/workflows/pages.yml) en cada push a `main` que toque `site/`.
 
 ## Licencia
 

@@ -24,47 +24,52 @@ cd site
 python -m http.server 8080
 ```
 
-## Publicarlo en GitHub Pages
+## Publicarlo
+
+Repo: <https://github.com/darkscatstudios/cats-mediaplayer>
+Web: <https://darkscatstudios.github.io/cats-mediaplayer/>
 
 El workflow `.github/workflows/pages.yml` ya está incluido.
 
-1. Crea el repositorio y sube el proyecto:
+1. Crea el repositorio vacío en GitHub (**sin** README ni .gitignore).
+2. Sube el proyecto:
 
    ```powershell
-   git init
-   git add .
-   git commit -m "Cats Mediaplayer 0.1.2 alpha"
-   git branch -M main
-   git remote add origin https://github.com/TU_USUARIO/cats-mediaplayer.git
+   git remote add origin https://github.com/darkscatstudios/cats-mediaplayer.git
    git push -u origin main
    ```
 
-2. En GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. En GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-3. Cada push a `main` que toque `site/` publica la web automáticamente en
-   `https://TU_USUARIO.github.io/cats-mediaplayer/`.
+4. El workflow corre solo y publica en
+   `https://darkscatstudios.github.io/cats-mediaplayer/`.
 
-## Antes de publicar
+## Enlaces ya configurados
 
-Hay tres enlaces de relleno apuntando a `https://github.com/`. Cámbialos por los
-reales:
+Todos apuntan a `darkscatstudios/cats-mediaplayer`:
 
-- Botón «Código fuente» del bloque de versión.
-- Icono de GitHub de la cabecera.
-- Enlace del pie.
+| Elemento | Destino |
+|---|---|
+| Icono de GitHub (cabecera) | Repositorio |
+| «Código fuente» | Repositorio |
+| «Descargar instalador» | `/releases` |
+| Enlace del pie | Repositorio |
 
-Y cuando haya release, que el botón «Descargar instalador» apunte al `.exe`:
+Cuando exista la primera release, se puede cambiar el botón de descarga por el
+archivo directo:
 
 ```
-https://github.com/TU_USUARIO/cats-mediaplayer/releases/latest/download/CatsMediaplayer-Setup-0.1.2-alpha-oscuro.exe
+https://github.com/darkscatstudios/cats-mediaplayer/releases/latest/download/CatsMediaplayer-Setup-0.1.2-alpha-oscuro.exe
 ```
+
+Así no hay que tocarlo en cada versión: `latest/download` siempre sirve la última.
 
 ## Actualizar la versión
 
 Tres sitios, todos en `index.html`:
 
-1. `<meta name="description">` — si cambia el texto.
-2. El chip `ALPHA 0.1.2` del hero.
-3. El bloque `.release` (`0.1.2` y la fecha).
+1. El chip `ALPHA 0.1.2` del hero.
+2. El bloque `.release` (`0.1.2` y la fecha).
+3. El nombre del archivo del instalador, si cambia.
 
 Recuerda regenerar las capturas si la interfaz cambia.
