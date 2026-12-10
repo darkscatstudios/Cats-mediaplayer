@@ -65,6 +65,11 @@ private:
     // Estado del motor hacia el WebView
     void EnviarEstado();
 
+    // Vigila si cambia el dispositivo predeterminado del sistema (auriculares
+    // conectados, HDMI, etc.) y migra el stream sin reiniciar la app.
+    void VigilarDispositivo();
+    std::wstring m_lastDefaultDeviceId;
+
     // Timer de estado (thread propio)
     void StartStatusTimer();
     void StopStatusTimer();

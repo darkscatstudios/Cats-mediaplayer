@@ -148,6 +148,10 @@ public:
 
     static std::vector<AudioDeviceInfo> EnumerateDevices();
 
+    // ID del endpoint de reproducción predeterminado ahora mismo ("" si no hay).
+    // Barato: no enumera todos los dispositivos ni abre propiedades.
+    static std::wstring DefaultDeviceId();
+
     AudioConfigResult ApplyConfig(const AudioConfig& cfg);
     const AudioConfig& GetConfig() const { return m_config; }
 

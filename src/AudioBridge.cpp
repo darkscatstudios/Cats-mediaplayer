@@ -327,12 +327,73 @@ void AudioBridge::StartStatusTimer() {
     m_statusRunning.store(true);
     m_statusThread = std::thread([this]() {
         CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+        int ticks = 0;
         while (m_statusRunning.load()) {
             EnviarEstado();
+            // Cada ~2 s comprobamos si el dispositivo predeterminado cambió.
+            // Enumerar es caro para hacerlo cada 100 ms.
+            if (++ticks >= 20) {
+                ticks = 0;
+                VigilarDispositivo();
+            }
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
         }
         CoUninitialize();
     });
+}
+
+// ============================================================
+// Cambio de dispositivo de audio en caliente
+// Conectar unos auriculares cambia el endpoint predeterminado, pero el stream
+// actual sigue vivo en el viejo (que puede seguir existiendo), así que WASAPI
+// no da error. Sin esto, había que reiniciar la app para oír por el nuevo.
+// ============================================================
+void AudioBridge::VigilarDispositivo() {
+    if (!m_engine.IsRunning()) return;
+
+    const std::wstring actual = AudioEngine::DefaultDeviceId();
+    if (actual.empty()) return;
+
+    if (m_lastDefaultDeviceId.empty()) {
+        m_lastDefaultDeviceId = actual;
+        return;
+    }
+    if (actual == m_lastDefaultDeviceId) return;
+
+    m_lastDefaultDeviceId = actual;
+    OutputDebugStringW(L"[AudioBridge] Dispositivo de audio predeterminado cambiado\n");
+
+    if (m_send) m_send(L"{\"accion\":\"audioDevicesChanged\"}");
+
+    // Si el usuario fijó un dispositivo concreto, no migramos: lo respetamos.
+    AudioConfig cfg = m_engine.GetConfig();
+    if (!cfg.deviceId.empty()) return;
+
+    AudioEngine* engine = &m_engine;
+    SendToWebViewFn sender = m_send;
+    std::thread([engine, cfg, sender]() {
+        const HRESULT hr = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+        const AudioConfigResult res = engine->ApplyConfig(cfg);
+        if (sender) {
+            // Mismo mensaje que HandleConfigAudio: la UI ya sabe interpretarlo
+            // y muestra el nombre del dispositivo nuevo.
+            std::wstringstream ss;
+            ss << L"{";
+            ss << L"\"accion\":\"audioConfigApplied\",";
+            ss << L"\"ok\":" << (res.ok ? L"true" : L"false") << L",";
+            ss << L"\"sampleRate\":" << res.sampleRate << L",";
+            ss << L"\"bitDepth\":" << res.bitDepth << L",";
+            ss << L"\"channels\":" << res.channels << L",";
+            ss << L"\"deviceName\":\"" << EscapeJsonW(res.deviceName) << L"\",";
+            ss << L"\"deviceId\":\"" << EscapeJsonW(res.deviceId) << L"\",";
+            ss << L"\"mode\":\"" << EscapeJsonW(res.mode) << L"\",";
+            ss << L"\"bitPerfect\":" << (res.bitPerfect ? L"true" : L"false");
+            if (!res.ok) ss << L",\"error\":\"" << EscapeJsonW(res.error) << L"\"";
+            ss << L"}";
+            sender(ss.str());
+        }
+        if (SUCCEEDED(hr)) CoUninitialize();
+    }).detach();
 }
 
 void AudioBridge::StopStatusTimer() {

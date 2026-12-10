@@ -2432,6 +2432,8 @@
   .radio-btn:hover { background: var(--bg-active); color: var(--accent-hover); }
   .radio-vol { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
   .radio-vol input[type="range"] { width: 110px; accent-color: var(--accent); }
+  .radio-more { display: flex; justify-content: center; width: 100%; padding: 18px 0 6px; }
+  .radio-more .btn { white-space: nowrap; border-color: var(--accent); color: var(--accent-2); }
 
   /* Fila de filtros */
   .radio-filtros {
@@ -6858,6 +6860,8 @@ function updateStats() {
     document.getElementById('navCountFolders').textContent = carpetas.size;
   }
   function libNavegar(vista, el) {
+    // Navegar por la biblioteca oculta la radio: si estaba sonando, se para.
+    if (typeof radioEstado !== 'undefined' && radioEstado.sonando) radioDetener();
     biblioteca.vistaActual = vista;
     biblioteca.albumAbierto = null;
     biblioteca.artistaAbierto = null;
@@ -8644,6 +8648,10 @@ function updateStats() {
   // setMode — pausa el motor saliente, reanuda el entrante
   // ------------------------------------------------------------
   function setMode(m) {
+    // La radio no sobrevive a un cambio de modo: no tiene representación
+    // en el resto de la app, así que se detiene al cambiar a música o vídeo.
+    if (typeof radioEstado !== 'undefined' && radioEstado.sonando) radioDetener();
+
     if (m === 'video') {
       // Solo pausar música si hay vídeo activo reproduciéndose
       // (si no hay vídeo, la música sigue sonando mientras navegas por la videoteca)
@@ -9681,6 +9689,15 @@ function updateStats() {
             }
           }
         }
+        else if (msg.accion === 'audioDevicesChanged') {
+          // Han conectado o desconectado una salida: el motor migra el stream
+          // solo y luego llega audioConfigApplied con el dispositivo nuevo.
+          mostrarToast('🎧 Dispositivo de audio cambiado');
+          const ajustes = document.getElementById('settingsView');
+          if (ajustes && ajustes.classList.contains('active')) {
+            try { window.chrome.webview.postMessage(JSON.stringify({ accion: 'listarDispositivosAudio' })); } catch (_) {}
+          }
+        }
         else if (msg.accion === 'streamTitle') {
           // Título ICY de la canción que suena en la radio (mpv lo actualiza solo)
           if (radioEstado.actual) {
@@ -10685,7 +10702,7 @@ function updateStats() {
   const radioEstado = {
     lista: [], actual: null, sonando: false,
     volumen: 100, muteado: false, seq: 0, pendientes: new Map(),
-    favoritos: [], filtro: { tag: '', country: '', soloFavs: false },
+    favoritos: [], filtro: { tag: '', country: '', soloFavs: false, total: 0 },
     paises: null, tituloStream: '',
   };
 
@@ -10722,6 +10739,9 @@ function updateStats() {
   }
 
   function radioVolver() {
+    // Salir de la radio la detiene: no hay mini-reproductor que la represente
+    // en el resto de la app, así que dejarla sonando sería audio fantasma.
+    if (radioEstado.sonando) radioDetener();
     document.getElementById('radioView').classList.remove('active');
     document.getElementById('libraryView').classList.add('active');
   }
@@ -10766,8 +10786,11 @@ function updateStats() {
   function radioRender() {
     const body = document.getElementById('radioBody');
     const lista = radioEstado.filtro.soloFavs ? radioEstado.favoritos : radioEstado.lista;
-    document.getElementById('radioCount').textContent =
-      lista.length ? lista.length + ' emisoras' : '';
+    const totalPais = radioEstado.filtro.total || 0;
+    document.getElementById('radioCount').textContent = !lista.length ? ''
+      : (totalPais > lista.length
+          ? lista.length + ' de ' + totalPais + ' emisoras'
+          : lista.length + ' emisoras');
 
     if (!lista.length) {
       body.innerHTML = radioEstado.filtro.soloFavs
@@ -10794,7 +10817,34 @@ function updateStats() {
                 title="${fav ? 'Quitar de favoritas' : 'Añadir a favoritas'}">${fav ? '★' : '☆'}</button>
         <div class="radio-card-play">${activa && radioEstado.sonando ? '⏸' : '▶'}</div>
       </div>`;
-    }).join('')}</div>`;
+    }).join('')}</div>` +
+    (lista.length >= 60
+      ? `<div class="radio-more"><button class="btn ghost" onclick="radioCargarMas()">Cargar más emisoras</button></div>`
+      : '');
+  }
+
+  async function radioCargarMas() {
+    const lista = radioEstado.lista;
+    const inp = document.getElementById('radioSearchInput');
+    const q = (inp ? inp.value : '').trim();
+
+    let url = 'https://de1.api.radio-browser.info/json/stations/search' +
+              '?limit=60&hidebroken=true&order=clickcount&reverse=true&offset=' + lista.length;
+    if (q) url += '&name=' + encodeURIComponent(q);
+    if (radioEstado.filtro.tag) url += '&tagList=' + encodeURIComponent(radioEstado.filtro.tag);
+    if (radioEstado.filtro.country) url += '&country=' + encodeURIComponent(radioEstado.filtro.country);
+
+    try {
+      const data = await httpGetJson(url);
+      if (!Array.isArray(data) || !data.length) { mostrarToast('No hay más emisoras'); return; }
+      const vistas = new Set(lista.map(s => s.stationuuid));
+      const nuevas = data.filter(s => (s.url_resolved || s.url) && !vistas.has(s.stationuuid));
+      if (!nuevas.length) { mostrarToast('No hay más emisoras'); return; }
+      radioEstado.lista = lista.concat(nuevas);
+      radioRender();
+    } catch (e) {
+      mostrarToast('⚠ ' + (e.message || 'No se pudieron cargar más'));
+    }
   }
 
   function radioPlayDesdeEl(el) {
@@ -10936,6 +10986,7 @@ function updateStats() {
   function radioSetTag(tag) {
     radioEstado.filtro.tag = (radioEstado.filtro.tag === tag) ? '' : tag;
     radioEstado.filtro.soloFavs = false;
+    radioEstado.filtro.total = 0;
     document.getElementById('radioBtnFavs')?.classList.remove('active');
     _radioMarcarChips();
     const inp = document.getElementById('radioSearchInput');
@@ -10944,6 +10995,9 @@ function updateStats() {
 
   function radioSetPais(pais) {
     radioEstado.filtro.country = pais || '';
+    const sel = document.getElementById('radioPaises');
+    const opt = sel && sel.selectedOptions && sel.selectedOptions[0];
+    radioEstado.filtro.total = opt ? (parseInt(opt.getAttribute('data-count'), 10) || 0) : 0;
     radioEstado.filtro.soloFavs = false;
     document.getElementById('radioBtnFavs')?.classList.remove('active');
     const inp = document.getElementById('radioSearchInput');
@@ -10968,7 +11022,7 @@ function updateStats() {
       if (sel) {
         sel.innerHTML = '<option value="">Todos los países</option>' +
           radioEstado.paises.map(c =>
-            `<option value="${vlEscAttr(c.name)}">${vlEscHtml(c.name)} (${c.stationcount || 0})</option>`
+            `<option value="${vlEscAttr(c.name)}" data-count="${c.stationcount || 0}">${vlEscHtml(c.name)} (${c.stationcount || 0})</option>`
           ).join('');
       }
     } catch (_) { /* sin lista de países: el select se queda vacío */ }

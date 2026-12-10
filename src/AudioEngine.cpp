@@ -105,6 +105,30 @@ std::vector<AudioDeviceInfo> AudioEngine::EnumerateDevices() {
 }
 
 // ============================================================
+// Endpoint predeterminado actual (sólo el ID)
+// ============================================================
+std::wstring AudioEngine::DefaultDeviceId() {
+    IMMDeviceEnumerator* enumerator = nullptr;
+    HRESULT hr = CoCreateInstance(__uuidof(MMDeviceEnumerator), nullptr,
+                                  CLSCTX_ALL, __uuidof(IMMDeviceEnumerator),
+                                  (void**)&enumerator);
+    if (FAILED(hr) || !enumerator) return {};
+
+    std::wstring id;
+    IMMDevice* dev = nullptr;
+    if (SUCCEEDED(enumerator->GetDefaultAudioEndpoint(eRender, eConsole, &dev)) && dev) {
+        LPWSTR raw = nullptr;
+        if (SUCCEEDED(dev->GetId(&raw)) && raw) {
+            id = raw;
+            CoTaskMemFree(raw);
+        }
+        dev->Release();
+    }
+    enumerator->Release();
+    return id;
+}
+
+// ============================================================
 // Formato WAVEFORMATEXTENSIBLE
 // ============================================================
 WAVEFORMATEXTENSIBLE AudioEngine::MakeFormat(int sampleRate, int channels, int bitDepth) {
