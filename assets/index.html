@@ -2400,42 +2400,78 @@
   .radio-card:hover .radio-card-play,
   .radio-card.active .radio-card-play { opacity: 1; }
 
+  /* ─── Tarjeta "en directo": mismo lenguaje que la interfaz técnica ─── */
   .radio-bar {
-    display: none; align-items: center; flex-wrap: wrap; gap: 14px;
-    padding: 10px 22px; border-bottom: 1px solid var(--border);
-    background: linear-gradient(to right, rgba(109,40,217,.18), rgba(10,6,18,.4));
+    display: none;
+    align-items: center; flex-wrap: wrap; gap: 18px;
+    margin: 14px 22px 0; padding: 14px 18px;
+    background: rgba(18, 10, 30, .72);
+    border: 1px solid var(--border); border-radius: 10px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .38);
   }
   .radio-bar.show { display: flex; }
-  .radio-live {
-    display: flex; align-items: center; gap: 7px; flex: 0 0 auto;
-    font-size: 10px; letter-spacing: 1.6px; font-weight: 700; color: var(--err);
+
+  .radio-now { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
+
+  .radio-now-cover {
+    width: 62px; height: 62px; flex: 0 0 auto;
+    border-radius: 10px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--accent-deep), #1e1b4b);
+    box-shadow: 0 0 24px rgba(139, 92, 246, .30);
+    font-size: 24px;
   }
+  .radio-now-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .radio-now-info { min-width: 0; }
+
+  .radio-now-eyebrow {
+    display: flex; align-items: center; gap: 7px; margin: 0 0 3px;
+    font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--accent);
+  }
+
   .radio-dot {
-    width: 7px; height: 7px; border-radius: 50%; background: var(--err);
-    box-shadow: 0 0 8px var(--err);
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--err); box-shadow: 0 0 8px var(--err);
     animation: radioPulse 1.6s ease-in-out infinite;
   }
   @keyframes radioPulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
-  .radio-bar-info { min-width: 0; flex: 1; }
+
   .radio-bar-name {
-    font-size: 14px; font-weight: 600; color: #fff;
+    font-size: 19px; font-weight: 700; color: #fff; line-height: 1.2;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .radio-bar-meta { font-size: 11px; color: var(--text-dim); margin-top: 1px; }
-  .radio-btn {
-    width: 32px; height: 32px; flex: 0 0 auto; border-radius: 50%;
-    background: transparent; border: none; cursor: pointer;
-    color: var(--text); font-size: 14px;
-    display: flex; align-items: center; justify-content: center;
-    transition: background .15s, color .15s;
-  }
-  .radio-btn:hover { background: var(--bg-active); color: var(--accent-hover); }
-  .radio-vol { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
-  .radio-vol input[type="range"] { width: 110px; accent-color: var(--accent); }
-  .radio-more { display: flex; justify-content: center; width: 100%; padding: 18px 0 6px; }
-  .radio-more .btn { white-space: nowrap; border-color: var(--accent); color: var(--accent-2); }
+  .radio-bar-meta { font-size: 11.5px; color: var(--text-dim); margin-top: 1px; }
 
-  /* Fila de filtros */
+  .radio-now-title {
+    font-size: 13px; color: var(--accent-2); margin-top: 4px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .radio-now-title[data-vacio="1"] { display: none; }
+
+  .radio-now-actions { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+
+  .radio-ctrl {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--bg-active); border: 1px solid var(--border);
+    color: var(--text); font-size: 13px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color .15s, color .15s, transform .15s, background .15s;
+  }
+  .radio-ctrl:hover { border-color: var(--accent); color: #fff; }
+
+  .radio-ctrl.principal {
+    width: 48px; height: 48px; font-size: 17px;
+    background: linear-gradient(135deg, var(--accent-deep), var(--accent));
+    border-color: transparent; color: #fff;
+    box-shadow: 0 0 22px rgba(139, 92, 246, .45);
+  }
+  .radio-ctrl.principal:hover { transform: scale(1.05); }
+
+  .radio-vol { display: flex; align-items: center; gap: 8px; padding-left: 2px; }
+  .radio-vol input[type="range"] { width: 110px; accent-color: var(--accent); }
   .radio-filtros {
     display: flex; align-items: center; gap: 10px;
     padding: 8px 22px; border-bottom: 1px solid var(--border);
@@ -3468,16 +3504,22 @@
 
     <!-- Barra de emisora activa -->
     <div class="radio-bar" id="radioBar">
-      <div class="radio-live"><span class="radio-dot"></span> EN DIRECTO</div>
-      <div class="radio-bar-info">
-        <div class="radio-bar-name" id="radioBarName">—</div>
-        <div class="radio-bar-meta" id="radioBarMeta">—</div>
+      <div class="radio-now">
+        <div class="radio-now-cover" id="radioCover">📻</div>
+        <div class="radio-now-info">
+          <p class="radio-now-eyebrow"><span class="radio-dot"></span> En directo</p>
+          <div class="radio-bar-name" id="radioBarName">—</div>
+          <div class="radio-bar-meta" id="radioBarMeta">—</div>
+          <div class="radio-now-title" id="radioBarTitle" data-vacio="1"></div>
+        </div>
       </div>
-      <button class="radio-btn" id="radioBarPlay" onclick="radioTogglePause()" title="Pausa/Reanudar">⏸</button>
-      <button class="radio-btn" onclick="radioDetener()" title="Detener">⏹</button>
-      <div class="radio-vol">
-        <button class="radio-btn" onclick="radioMute()" id="radioMuteBtn" title="Silenciar">🔊</button>
-        <input type="range" id="radioVol" min="0" max="100" value="100" oninput="radioSetVol(this.value)">
+      <div class="radio-now-actions">
+        <button class="radio-ctrl principal" id="radioBarPlay" onclick="radioTogglePause()" title="Pausa/Reanudar">⏸</button>
+        <button class="radio-ctrl" onclick="radioDetener()" title="Detener">⏹</button>
+        <div class="radio-vol">
+          <button class="radio-ctrl" onclick="radioMute()" id="radioMuteBtn" title="Silenciar">🔊</button>
+          <input type="range" id="radioVol" min="0" max="100" value="100" oninput="radioSetVol(this.value)">
+        </div>
       </div>
     </div>
 
@@ -9699,14 +9741,11 @@ function updateStats() {
           }
         }
         else if (msg.accion === 'streamTitle') {
-          // Título ICY de la canción que suena en la radio (mpv lo actualiza solo)
+          // Título ICY de la canción que suena (mpv lo actualiza solo).
+          // Va en su propia línea; el meta queda fijo con país · códec.
           if (radioEstado.actual) {
             radioEstado.tituloStream = msg.title || '';
-            const meta = document.getElementById('radioBarMeta');
-            if (meta) {
-              meta.textContent = radioEstado.tituloStream ||
-                (radioBaseMeta(radioEstado.actual) || 'En directo');
-            }
+            radioPintarTitulo(radioEstado.tituloStream);
           }
         }
         else if (msg.accion === 'audioDeviceLost') {
@@ -10778,6 +10817,14 @@ function updateStats() {
     }
   }
 
+  function radioPintarTitulo(txt) {
+    const el = document.getElementById('radioBarTitle');
+    if (!el) return;
+    const t = (txt || '').trim();
+    el.textContent = t;
+    el.setAttribute('data-vacio', t ? '0' : '1');
+  }
+
   function radioBaseMeta(st) {
     return [st.country, st.codec, st.bitrate ? st.bitrate + ' kbps' : '']
       .filter(Boolean).join(' · ');
@@ -10863,11 +10910,22 @@ function updateStats() {
     _radioPost({ accion: 'playStreamNative', path: url });
     setTimeout(() => radioSetVol(radioEstado.volumen), 400);
 
-    const meta = radioBaseMeta(st);
     document.getElementById('radioBar').classList.add('show');
     document.getElementById('radioBarName').textContent = st.name || '—';
-    document.getElementById('radioBarMeta').textContent = meta || 'En directo';
+    document.getElementById('radioBarMeta').textContent = radioBaseMeta(st) || 'En directo';
     radioEstado.tituloStream = '';
+    radioPintarTitulo('');
+
+    const cover = document.getElementById('radioCover');
+    if (cover) {
+      if (st.favicon) {
+        cover.innerHTML = `<img src="${vlEscAttr(st.favicon)}" alt="">`;
+        const img = cover.querySelector('img');
+        if (img) img.onerror = () => { cover.textContent = '📻'; };
+      } else {
+        cover.textContent = '📻';
+      }
+    }
     document.getElementById('radioBarPlay').textContent = '⏸';
     radioRender();
   }
@@ -10892,6 +10950,9 @@ function updateStats() {
     radioEstado.sonando = false;
     radioEstado.actual = null;
     radioEstado.tituloStream = '';
+    radioPintarTitulo('');
+    const cover = document.getElementById('radioCover');
+    if (cover) cover.textContent = '📻';
     document.getElementById('radioBar').classList.remove('show');
     radioRender();
   }
