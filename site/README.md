@@ -27,7 +27,7 @@ python -m http.server 8080
 ## Publicarlo
 
 Repo: <https://github.com/darkscatstudios/cats-mediaplayer>
-Web: <https://darkscatstudios.github.io/cats-mediaplayer/>
+Web: <https://darkscatstudios.github.io/Cats-mediaplayer/>
 
 El workflow `.github/workflows/pages.yml` ya está incluido.
 
@@ -42,7 +42,7 @@ El workflow `.github/workflows/pages.yml` ya está incluido.
 3. En GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 4. El workflow corre solo y publica en
-   `https://darkscatstudios.github.io/cats-mediaplayer/`.
+   `https://darkscatstudios.github.io/Cats-mediaplayer/`.
 
 ## Enlaces ya configurados
 

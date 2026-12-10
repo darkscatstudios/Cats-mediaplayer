@@ -117,7 +117,7 @@ La biblioteca y las listas viven en el `localStorage` del WebView; las favoritas
 
 La página del proyecto está en [`site/`](site/) y se publica con GitHub Pages:
 
-**<https://darkscatstudios.github.io/cats-mediaplayer/>**
+**<https://darkscatstudios.github.io/Cats-mediaplayer/>**
 
 El despliegue lo hace [`.github/workflows/pages.yml`](.github/workflows/pages.yml) en cada push a `main` que toque `site/`.
 
