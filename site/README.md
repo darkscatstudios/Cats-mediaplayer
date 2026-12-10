@@ -59,7 +59,7 @@ Cuando exista la primera release, se puede cambiar el botón de descarga por el
 archivo directo:
 
 ```
-https://github.com/darkscatstudios/cats-mediaplayer/releases/latest/download/CatsMediaplayer-Setup-0.1.3-alpha-oscuro.exe
+https://github.com/darkscatstudios/cats-mediaplayer/releases/latest/download/CatsMediaplayer-Setup-0.1.4-alpha-oscuro.exe
 ```
 
 Así no hay que tocarlo en cada versión: `latest/download` siempre sirve la última.
@@ -68,8 +68,8 @@ Así no hay que tocarlo en cada versión: `latest/download` siempre sirve la úl
 
 Tres sitios, todos en `index.html`:
 
-1. El chip `ALPHA 0.1.3` del hero.
-2. El bloque `.release` (`0.1.3` y la fecha).
+1. El chip `ALPHA 0.1.4` del hero.
+2. El bloque `.release` (`0.1.4` y la fecha).
 3. El nombre del archivo del instalador, si cambia.
 
 Recuerda regenerar las capturas si la interfaz cambia.
