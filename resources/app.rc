@@ -5,8 +5,8 @@
 "IDI_APPICON" ICON "..\\assets\\icon.ico"
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 0,1,2,0
- PRODUCTVERSION 0,1,2,0
+ FILEVERSION 0,1,3,0
+ PRODUCTVERSION 0,1,3,0
  FILEFLAGSMASK 0x3fL
  FILEFLAGS 0x0L
  FILEOS 0x40004L
@@ -19,11 +19,11 @@ BEGIN
         BEGIN
             VALUE "CompanyName",      "Darks Cat Studios"
             VALUE "FileDescription",  "Cats Mediaplayer (alpha)"
-            VALUE "FileVersion",      "0.1.2 alpha"
+            VALUE "FileVersion",      "0.1.3 alpha"
             VALUE "InternalName",     "CatsMediaplayerWeb"
             VALUE "OriginalFilename", "CatsMediaplayerWeb.exe"
             VALUE "ProductName",      "Cats Mediaplayer"
-            VALUE "ProductVersion",   "0.1.2 alpha"
+            VALUE "ProductVersion",   "0.1.3 alpha"
             VALUE "LegalCopyright",   "© 2026 Darks Cat Studios"
             VALUE "Comments",         "Versión de desarrollo"
         END

@@ -1,6 +1,6 @@
 # Cats Mediaplayer
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-0.1.2%20alpha-8B5CF6?style=flat-square)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-0.1.3%20alpha-8B5CF6?style=flat-square)
 ![Plataforma](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D6?style=flat-square)
 ![Licencia](https://img.shields.io/badge/licencia-GPL--3.0-34D399?style=flat-square)
 
@@ -8,7 +8,7 @@ Reproductor multimedia para Windows: **música en alta calidad**, **vídeo con l
 
 ![Interfaz de vinilo](site/assets/shot-vinilo.png)
 
-> **Alpha 0.1.2.** El proyecto está en desarrollo activo: funciona para uso diario, pero puede cambiar y aún le quedan cosas por pulir. La numeración lo refleja — 0.1.2, no 1.0.
+> **Alpha 0.1.3.** El proyecto está en desarrollo activo: funciona para uso diario, pero puede cambiar y aún le quedan cosas por pulir. La numeración lo refleja — 0.1.3, no 1.0.
 
 ---
 
@@ -26,8 +26,8 @@ Descarga el instalador desde [Releases](../../releases):
 
 | Variante | Cuándo usarla |
 |---|---|
-| `CatsMediaplayer-Setup-0.1.2-alpha-oscuro.exe` | Windows en modo oscuro (recomendada) |
-| `CatsMediaplayer-Setup-0.1.2-alpha.exe` | Windows en modo claro |
+| `CatsMediaplayer-Setup-0.1.3-alpha-oscuro.exe` | Windows en modo oscuro (recomendada) |
+| `CatsMediaplayer-Setup-0.1.3-alpha.exe` | Windows en modo claro |
 
 - Instalación **por usuario**, sin permisos de administrador.
 - Se instala en `%LOCALAPPDATA%\Programs\Cats Mediaplayer`.
